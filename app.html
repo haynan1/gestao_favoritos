@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Marcador</title>
+    <script type="module" src="/src/ui/main.ts"></script>
+  </head>
+  <body>
+    <div class="app" id="app">
+      <header class="top">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">Marcador</span>
+        </div>
+        <div class="top-actions" id="top-actions"></div>
+      </header>
+
+      <div class="searchbar">
+        <span class="searchbar-icon" id="search-icon"></span>
+        <input
+          id="q"
+          type="search"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Buscar favoritos, pastas ou sites"
+          aria-label="Buscar favoritos"
+          aria-controls="view"
+        />
+        <kbd class="searchbar-kbd" aria-hidden="true">/</kbd>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Seções" id="tabs"></div>
+
+      <main class="view" id="view" role="tabpanel" tabindex="-1"></main>
+
+      <footer class="status" id="status"></footer>
+    </div>
+
+    <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+    <dialog class="sheet" id="dialog" aria-labelledby="dialog-title"></dialog>
+  </body>
+</html>

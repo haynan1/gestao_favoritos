@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Marcador — Favoritos sob controle",
+  "short_name": "Marcador",
+  "version": "1.0.0",
+  "description": "Busque qualquer favorito, veja o caminho até ele e mantenha suas pastas numeradas no padrão \"00 - NOME\".",
+  "minimum_chrome_version": "120",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Marcador",
+    "default_popup": "app.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "app.html?surface=panel"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["bookmarks", "storage", "favicon", "sidePanel"],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+B" },
+      "description": "Abrir a busca de favoritos"
+    },
+    "open-side-panel": {
+      "suggested_key": { "default": "Alt+Shift+M" },
+      "description": "Abrir o Marcador no painel lateral"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+  }
+}
