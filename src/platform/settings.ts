@@ -22,12 +22,17 @@ export interface Settings {
 
 export const DEFAULT_SETTINGS: Settings = Object.freeze({
   theme: 'system',
-  openIn: 'current',
+  openIn: 'new',
   numbering: DEFAULT_NUMBERING,
   autoNumber: Object.freeze({ enabled: true, folders: Object.freeze([]) }),
 });
 
 const KEY = 'settings.v1';
+/**
+ * Versão do formato salvo. v2: o padrão de "abrir favorito" passou de mesma aba para nova aba;
+ * preferências salvas antes disso herdaram o padrão antigo sem escolha explícita, então são reiniciadas.
+ */
+const SCHEMA = 2;
 
 /* ---------- Validação: nunca confiar no que está salvo (pode vir de versão antiga ou corrompido) ---------- */
 
@@ -66,7 +71,7 @@ export function parseSettings(raw: unknown): Settings {
     : [];
   return {
     theme: pick(raw.theme, ['system', 'light', 'dark'] as const, d.theme),
-    openIn: pick(raw.openIn, ['current', 'new'] as const, d.openIn),
+    openIn: raw.schema === SCHEMA ? pick(raw.openIn, ['current', 'new'] as const, d.openIn) : d.openIn,
     numbering: parseNumbering(raw.numbering),
     autoNumber: { enabled: bool(auto.enabled, d.autoNumber.enabled), folders },
   };
@@ -82,7 +87,7 @@ export async function saveSettings(
   storage: chrome.storage.StorageArea = chrome.storage.sync,
 ): Promise<Settings> {
   const clean = parseSettings(next);
-  await storage.set({ [KEY]: clean });
+  await storage.set({ [KEY]: { ...clean, schema: SCHEMA } });
   return clean;
 }
 

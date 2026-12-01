@@ -121,6 +121,7 @@ describe('parseSettings', () => {
 
   it('descarta valores inválidos campo a campo', () => {
     const s = parseSettings({
+      schema: 2,
       theme: 'neon',
       openIn: 'new',
       numbering: { start: -5, pad: 9, separator: '<script>', uppercase: 'sim', includeFolders: false },
@@ -130,6 +131,12 @@ describe('parseSettings', () => {
     expect(s.openIn).toBe('new');
     expect(s.numbering).toEqual({ ...DEFAULT_SETTINGS.numbering, includeFolders: false });
     expect(s.autoNumber.folders).toEqual([{ id: '5', recursive: true }]);
+  });
+
+  it('abre em nova aba por padrão e reinicia a escolha salva antes da v2', () => {
+    expect(DEFAULT_SETTINGS.openIn).toBe('new');
+    expect(parseSettings({ openIn: 'current' }).openIn).toBe('new');
+    expect(parseSettings({ schema: 2, openIn: 'current' }).openIn).toBe('current');
   });
 
   it('adiciona e remove pastas observadas sem duplicar', () => {

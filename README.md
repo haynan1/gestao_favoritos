@@ -23,7 +23,7 @@ Toda alteração em massa pode ser **desfeita** pelo aviso que aparece na hora o
 | `Alt + Shift + M`                | Abrir no painel lateral        |
 | `/`                              | Focar a busca                  |
 | `↑` `↓` · `Enter`                | Navegar nos resultados · abrir |
-| `Ctrl + Enter` ou clique do meio | Abrir em nova aba              |
+| `Ctrl + Enter` ou clique do meio | Abrir na mesma aba (inverte)   |
 | `Alt + 1…4`                      | Trocar de aba                  |
 | `Esc`                            | Limpar a busca                 |
 
